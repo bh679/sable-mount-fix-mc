@@ -1,0 +1,32 @@
+{
+  "slug": "sable-mount-fix",
+  "title": "Sable Mount Fix",
+  "summary": "Ride horses, donkeys, camels and other saddled mounts on moving Sable ships and trains.",
+  "categories": [
+    "mobs",
+    "utility"
+  ],
+  "license_id": "LicenseRef-PolyForm-Shield-1.0.0",
+  "license_url": "https://polyformproject.org/licenses/shield/1.0.0",
+  "source_url": "https://github.com/bh679/sable-mount-fix-mc",
+  "issues_url": "https://dungeon.training/issues#sablemountfix",
+  "discord_url": "https://discord.gg/hnj5G7duHU",
+  "wiki_url": "https://dungeon.training/custom-mods/sable-mount-fix/",
+  "icon": "icon.png",
+  "screenshots": [
+    {
+      "file": "screenshots/01-with-the-mod.png",
+      "title": "With Sable Mount Fix",
+      "description": "Two seconds after setting off from the red wool, the horse is well up the deck of a moving ship.",
+      "featured": true,
+      "live_url": "https://cdn.modrinth.com/data/tmx5FzJa/images/180a38ebf7e8d4bc0c0ff555f3ebb245567ff218_350.webp"
+    },
+    {
+      "file": "screenshots/02-without-the-mod.png",
+      "title": "Without it",
+      "description": "The same ride without the mod: the horse is pulled back and never leaves the red wool.",
+      "featured": false,
+      "live_url": "https://cdn.modrinth.com/data/tmx5FzJa/images/b9b2134041fcf56b018383d4c7beec80492d95a2_350.webp"
+    }
+  ]
+}
