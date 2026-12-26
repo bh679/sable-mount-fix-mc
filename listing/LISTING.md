@@ -15,7 +15,8 @@ It works for the vanilla mounts you steer yourself:
 ## Setup
 
 - Needs Sable 2.0.6 or newer, on NeoForge 1.21.1.
-- Install it in your game. Servers don't need it, and it does nothing there if you add it.
+- Install it in your game to ride.
+- In multiplayer, add it to the server too. Without it, a mount standing against a wall can get left behind when the structure moves on.
 - No config, commands, items or blocks. It just works.
 - It doesn't send anything over the network.
 
