@@ -12,12 +12,6 @@ It works for the vanilla mounts you steer yourself:
 - Camels
 - Pigs and striders
 
-## What it doesn't do
-
-- It doesn't change how mounts move on solid ground.
-- It doesn't change boats or minecarts.
-- On a badly lagging server, the server can still set your mount back a couple of blocks.
-
 ## Setup
 
 - Needs Sable 2.0.6 or newer, on NeoForge 1.21.1.
