@@ -11,7 +11,10 @@
 
 ## How it works
 
-One client-only class, `RiddenMountOnSubLevel`: its javadoc has the cause and the fix. No mixins, packets or config.
+Two parts that work alone, each with the cause and the fix in its javadoc. No packets or config.
+
+- `RiddenMountOnSubLevel` (client, no mixin): the mount can be ridden.
+- `MountMoveCheck` + `mixin/ServerGamePacketListenerImplMixin` (server): the server doesn't put it back when it and the rider see the sub-level in different places.
 
 **On every Sable bump:** run `scripts/verify-sable-targets.sh <sable jar>`, then ride a saddled horse on a moving sub-level. If Sable fixes this itself, retire the mod.
 
@@ -19,7 +22,7 @@ One client-only class, `RiddenMountOnSubLevel`: its javadoc has the cause and th
 
 Follows `bh679/claude-templates` rules. All changes go through Gate 1 (plan), Gate 2 (test), Gate 3 (merge), per `.claude/gates/`.
 
-- **Gate 2:** `./gradlew build`, the script above, then ride a mount on a **moving** sub-level.
+- **Gate 2:** `./gradlew build`, the script above, then ride a mount on a **moving** sub-level, and on a dedicated server through a 100 ms delay, walking into the rear wall.
 - **Gate 3:** PR, green CI, squash-merge after approval, then a manual MINOR bump of `mod_version` on main.
 - **Release:** `gh workflow run release.yml -f tag=v<version>`. Never `git tag` by hand. Then raise `sablemountfix_version` in Dungeon Train. Never rename the jar: Dungeon Train finds it by name.
 

@@ -139,21 +139,21 @@ jobs:
           dependencies: |
             sable(required){modrinth:sable}{curseforge:sable}
 
-      - name: Set Modrinth side metadata (client only)
+      - name: Set Modrinth side metadata (client, and optionally server)
         if: steps.publish_check.outputs.modrinth == 'true' && steps.publish_neoforge.outputs.modrinth-version != ''
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           MODRINTH_VERSION_ID: ${{ steps.publish_neoforge.outputs.modrinth-version }}
         run: |
-          # All the mod's work is on the client: no registries or packets, so a server
-          # doesn't need it. Modrinth takes the project's sides
+          # Riding is fixed on the client. The server part keeps mounts aboard in multiplayer, and
+          # with no registries or packets either side works alone. Modrinth takes the project's sides
           # from its versions, and mc-publish cannot set them, so set each new version's.
           HTTP_CODE=$(curl -sS -o /tmp/modrinth_env.out -w "%{http_code}" \
             -X PATCH "https://api.modrinth.com/v3/version/${MODRINTH_VERSION_ID}" \
             -H "Authorization: ${MODRINTH_TOKEN}" \
             -H "User-Agent: bh679/sable-mount-fix-mc (release CI)" \
             -H "Content-Type: application/json" \
-            -d '{"environment":"client_only"}')
+            -d '{"environment":"client_only_server_optional"}')
           echo "Modrinth PATCH /version responded ${HTTP_CODE}"
           if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
             cat /tmp/modrinth_env.out || true

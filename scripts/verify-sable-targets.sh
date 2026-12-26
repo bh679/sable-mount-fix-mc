@@ -20,3 +20,12 @@ for want in 'method=["tick"]' 'value="RETURN"' 'sable$plotPosition' 'setPos'; do
   grep -F "$want" <<<"$HOOK" >/dev/null || fail "$MIXIN :: the Entity.tick reset ($want). Re-check the fix by hand: it may no longer be needed, or no longer work."
 done
 echo "ok: Sable still resets entities to their stored spot at the end of Entity.tick"
+
+# On the server the fix does for mounts what Sable does for players on foot. If Sable starts handling
+# mounts itself, the two would overlap.
+SERVER="$(javap -v -p -cp "$WORK" dev.ryanhcode.sable.mixin.entity.entity_sublevel_collision.ServerGamePacketListenerImplMixin \
+  dev.ryanhcode.sable.mixin.entity.entities_stick_sublevels.player.ServerGamePacketListenerImplMixin)"
+grep -F 'handleMovePlayer' <<<"$SERVER" >/dev/null || fail "Sable's own handling of players on foot. Re-check MountMoveCheck by hand."
+HANDLES_MOUNTS="$(grep -rlF 'handleMoveVehicle' "$WORK" --include='*.class' || true)"
+if [ -n "$HANDLES_MOUNTS" ]; then echo "Sable now handles mounts itself: $HANDLES_MOUNTS. MountMoveCheck may no longer be needed." >&2; exit 1; fi
+echo "ok: Sable still lets players on foot through the server's move check, and leaves mounts to us"

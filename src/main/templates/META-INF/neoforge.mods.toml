@@ -11,6 +11,9 @@ authors="${mod_authors}"
 description='''${mod_description}'''
 displayURL="https://github.com/bh679/sable-mount-fix-mc"
 
+[[mixins]]
+config="sable_mount_fix.mixins.json"
+
 # Sable — required, MINIMUM version (see the note in gradle.properties).
 [[dependencies.${mod_id}]]
     modId="sable"
