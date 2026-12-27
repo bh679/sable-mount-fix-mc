@@ -11,12 +11,13 @@
 
 ## How it works
 
-Two parts that work alone, each with the cause and the fix in its javadoc. No packets or config.
+Three parts that work alone, each with the cause and the fix in its javadoc. No packets or config.
 
 - `RiddenMountOnSubLevel` (client, no mixin): the mount can be ridden.
+- `ParkedVehicleOnSubLevel` + `mixin/ClientPacketListenerMixin` (client): a boat or minecart nobody on this client steers stays on its spot on screen.
 - `MountMoveCheck` + `mixin/ServerGamePacketListenerImplMixin` (server): the server doesn't put it back when it and the rider see the sub-level in different places.
 
-**On every Sable bump:** run `scripts/verify-sable-targets.sh <sable jar>`, then ride a saddled horse on a moving sub-level. If Sable fixes this itself, retire the mod.
+**On every Sable bump:** run `scripts/verify-sable-targets.sh <sable jar>`, then ride a saddled horse on a moving sub-level and park a boat on one. If Sable fixes this itself, retire the mod.
 
 ## Standards and gates
 
