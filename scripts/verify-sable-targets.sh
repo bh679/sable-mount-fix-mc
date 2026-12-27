@@ -29,3 +29,12 @@ grep -F 'handleMovePlayer' <<<"$SERVER" >/dev/null || fail "Sable's own handling
 HANDLES_MOUNTS="$(grep -rlF 'handleMoveVehicle' "$WORK" --include='*.class' || true)"
 if [ -n "$HANDLES_MOUNTS" ]; then echo "Sable now handles mounts itself: $HANDLES_MOUNTS. MountMoveCheck may no longer be needed." >&2; exit 1; fi
 echo "ok: Sable still lets players on foot through the server's move check, and leaves mounts to us"
+
+# Parked boats and minecarts: the fix reads Sable's mark on entity position packets, and stands in for
+# a client-side carry Sable does not do. If Sable starts keeping a spot for them, the two would overlap.
+MARK=dev.ryanhcode.sable.mixinterface.entity.entities_stick_sublevels.packet_mixin.PacketActuallyInSubLevelExtension
+javap -cp "$WORK" "$MARK" | grep -F 'sable$isActuallyInSubLevel' >/dev/null || fail "$MARK :: sable\$isActuallyInSubLevel"
+CLIENT=dev.ryanhcode.sable.mixin.entity.entities_stick_sublevels.ClientPacketListenerMixin
+javap -c -p -cp "$WORK" "$CLIENT" | grep -F 'instanceof' | grep -F 'LivingEntity' >/dev/null \
+  || fail "$CLIENT :: the living-only stored spot. Sable may now carry boats and minecarts itself: re-check ParkedVehicleOnSubLevel by hand."
+echo "ok: Sable still keeps a client-side spot for living entities only, and marks packets from inside a sub-level"
